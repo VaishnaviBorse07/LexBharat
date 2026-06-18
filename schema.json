@@ -1,0 +1,70 @@
+
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.lexbharat.com/#website",
+      "url": "https://www.lexbharat.com/",
+      "name": "LexBharat",
+      "description": "India's Premier Legal Intelligence Platform",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.lexbharat.com/#organization",
+        "name": "LexBharat / Tramarkify Business LLC",
+        "url": "https://www.lexbharat.com/",
+        "sameAs": ["https://twitter.com/LexBharat"]
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.lexbharat.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://www.lexbharat.com/#newsorg",
+      "name": "LexBharat",
+      "url": "https://www.lexbharat.com/",
+      "masthead": "https://www.lexbharat.com/about",
+      "publishingPrinciples": "https://www.lexbharat.com/about#editorial-policy",
+      "ethicsPolicy": "https://www.lexbharat.com/about#editorial-policy",
+      "correctionsPolicy": "corrections@lexbharat.com",
+      "diversityPolicy": "https://www.lexbharat.com/about"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Latest Legal News",
+      "description": "Recent legal news and analysis from LexBharat Editorial",
+      "itemListElement": [
+        {
+          "@type": "NewsArticle",
+          "position": 1,
+          "headline": "Delhi HC Invokes Proportionality Doctrine for First Time — PMLA Section 45 Twin Bail Conditions Stayed",
+          "datePublished": "DYNDATE_0",
+          "author": {"@type": "Organization", "name": "LexBharat Editorial"},
+          "publisher": {"@id": "https://www.lexbharat.com/#newsorg"},
+          "description": "The first post-Proportionality ruling court application: Delhi HC Division Bench stayed PMLA S.45 twin bail conditions in a ₹2,400 crore money laundering matter, holding the provision manifestly disproportionate to Article 21. Union filing urgency appeal to Supreme Court."
+        },
+        {
+          "@type": "NewsArticle",
+          "position": 2,
+          "headline": "India-UK FTA Chapter IV Enters Force — Patent, Trademark and Copyright Reciprocity Operational from 14 June 2026",
+          "datePublished": "DYNDATE_2",
+          "author": {"@type": "Organization", "name": "LexBharat Research Desk"},
+          "publisher": {"@id": "https://www.lexbharat.com/#newsorg"},
+          "description": "The intellectual property chapter of the India-UK Free Trade Agreement became operational on 14 June 2026 covering patent filing reciprocity, trademark recognition, GI dispute procedures, and copyright term changes for performers."
+        },
+        {
+          "@type": "NewsArticle",
+          "position": 3,
+          "headline": "RBI Digital Lending Day 14 — First FLDG Non-Compliance Notices Issued; FinTechs Get 30-Day Cure Period",
+          "datePublished": "DYNDATE_4",
+          "author": {"@type": "Organization", "name": "LexBharat Editorial"},
+          "publisher": {"@id": "https://www.lexbharat.com/#newsorg"},
+          "description": "Two weeks after the RBI Digital Lending Master Direction became operative on 1 June 2026, three lending service providers have received 30-day cure notices for FLDG cap breaches and two co-lending arrangements have been unwound."
+        }
+      ]
+    }
+  ]
+}

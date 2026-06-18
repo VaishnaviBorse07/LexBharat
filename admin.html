@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexBharat - Admin Dashboard</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .user-badge {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logout-btn {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Dashboard Header */
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-title {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Data Table */
+    .table-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .table-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .table-header h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    td {
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+    
+    .btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .btn-ai {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    }
+    .btn-ai:hover {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      animation: modalSlide 0.3s ease;
+    }
+
+    @keyframes modalSlide {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: white; }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    
+    .loading-spinner {
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top: 3px solid var(--accent);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+      margin: 2rem auto;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">LexBharat Admin</div>
+    <div class="nav-actions">
+      <div class="user-badge" id="adminEmail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        Loading...
+      </div>
+      <button class="logout-btn" onclick="adminLogout()">Log out</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Dashboard Overview</h1>
+      <p>Manage judgments indexed from IndiaKanoon. AI summaries are generated automatically and displayed on the public frontend.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-title">Total Judgments</div>
+        <div class="stat-value" id="statJudgments">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">DeepSeek AI</div>
+        <div class="stat-value" style="color:var(--success);font-size:1.5rem;margin-top:.5rem">Active</div>
+      </div>
+      <div class="stat-card" style="display:flex;flex-direction:column;justify-content:center;gap:.75rem">
+        <div class="stat-title">IndiaKanoon Feed</div>
+        <button id="runAggregatorBtn" class="btn btn-ai" onclick="runAggregator()" style="font-size:13px;padding:.5rem .9rem">
+          🔄 Run Aggregator
+        </button>
+        <div style="font-size:11px;color:var(--text-muted)">Fetches latest judgments from IK + auto-generates AI summaries</div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Published Judgments</h2>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px">
+          ✅ AI Summary Ready = DeepSeek summary saved &amp; visible on frontend &nbsp;|
+          ⚠ No AI Summary = click Re-AI to generate
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title / AI Status</th>
+            <th>Court</th>
+            <th>Date</th>
+            <th>IK Link</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="judgmentsTableBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem">Loading data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div style="display:flex;justify-content:center;align-items:center;gap:15px;margin-top:20px;padding-bottom:30px">
+      <button id="prevPageBtn" class="btn btn-outline" onclick="changePage(-1)" disabled>← Previous</button>
+      <span id="pageInfo" style="font-size:14px;color:var(--text-muted)">Page 1</span>
+      <button id="nextPageBtn" class="btn btn-outline" onclick="changePage(1)">Next →</button>
+    </div>
+  </main>
+
+  <!-- AI Modal -->
+  <div class="modal-overlay" id="aiModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="aiModalTitle">AI Summary</div>
+        <button class="close-btn" onclick="closeAiModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="aiModalBody">
+        <!-- Content injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+
+
+<script>
+// Dark Mode Logic
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('lexbharat_dark', isDark ? '1' : '0');
+  updateDarkButtonText(isDark);
+}
+
+function updateDarkButtonText(isDark) {
+  const btns = document.querySelectorAll('#dark-toggle');
+  btns.forEach(btn => {
+    btn.innerHTML = isDark 
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg> Light`
+      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg> Dark`;
+  });
+}
+
+// Init Dark Mode Global
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem('lexbharat_dark') === '1') {
+      document.body.classList.add('dark-mode');
+      updateDarkButtonText(true);
+    } else {
+      updateDarkButtonText(false);
+    }
+  } catch(e){}
+});
+</script>
+
+<script>
+// Global Share Article Function
+window.shareArticle = function(platform, articleEl) {
+  let headline = 'LexBharat Article';
+  if (articleEl) {
+    const hlEl = articleEl.querySelector('.article-headline, h1.hero-headline');
+    if (hlEl) headline = hlEl.textContent.trim();
+  }
+  const shareUrl = window.location.href;
+  const text = encodeURIComponent(headline + ' - Read more on LexBharat: ');
+  const url = encodeURIComponent(shareUrl);
+  
+  let link = '';
+  switch(platform) {
+    case 'whatsapp': link = `https://api.whatsapp.com/send?text=${text}${url}`; break;
+    case 'twitter': link = `https://twitter.com/intent/tweet?text=${text}&url=${url}`; break;
+    case 'linkedin': link = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`; break;
+    case 'telegram': link = `https://t.me/share/url?url=${url}&text=${text}`; break;
+    case 'facebook': link = `https://www.facebook.com/sharer/sharer.php?u=${url}`; break;
+  }
+  if (link) {
+    window.open(link, '_blank', 'width=600,height=400');
+  }
+};
+</script>
+</body>
+</html>
