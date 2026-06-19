@@ -446,7 +446,6 @@ window.shareArticle = function(platform, articleEl) {
   
   let link = '';
   switch(platform) {
-    case 'whatsapp': link = `https://api.whatsapp.com/send?text=${text}${url}`; break;
     case 'twitter': link = `https://twitter.com/intent/tweet?text=${text}&url=${url}`; break;
     case 'linkedin': link = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`; break;
     case 'telegram': link = `https://t.me/share/url?url=${url}&text=${text}`; break;

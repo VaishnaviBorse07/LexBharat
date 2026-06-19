@@ -1821,7 +1821,6 @@ function openJdgDetail(id) {
       <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
         <a href="https://indiankanoon.org/search/?formInput=${encodeURIComponent(j.citation.split(',')[0])}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;color:var(--gold-dim);text-decoration:none;padding:7px 14px;border:1px solid var(--gold-dim);border-radius:3px">Search India Kanoon →</a>
         <a href="https://www.sci.gov.in/landmark-judgments" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;color:var(--mid);text-decoration:none;padding:7px 14px;border:1px solid var(--rule);border-radius:3px">SCI Official Summaries →</a>
-        <a href="javascript:void(0)" onclick="event.preventDefault();quickShareWhatsApp()" style="font-size:12px;font-weight:700;color:#fff;background:#25d366;text-decoration:none;padding:7px 14px;border-radius:3px">💬 Share</a>
       </div>
     </div>`;
   document.getElementById('jdg-modal-backdrop').style.display='block';
